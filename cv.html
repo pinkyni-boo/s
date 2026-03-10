@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VuThiNgocThao_Frontend_Developer_Intern_CV</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #edf1f5;
+        --paper: #ffffff;
+        --text: #334155;
+        --muted: #64748b;
+        --heading: #0f172a;
+        --accent: #2563eb;
+        --border: #dbe3ec;
+        --line: #e9eef5;
+        --shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Be Vietnam Pro", Inter, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 24px;
+      }
+
+      .page-actions {
+        max-width: 210mm;
+        margin: 0 auto 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .action-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--heading);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+        font-family: inherit;
+      }
+
+      .action-btn:hover {
+        border-color: #c7d2df;
+        background: #f8fafc;
+      }
+
+      .action-btn.primary {
+        background: var(--heading);
+        color: #fff;
+        border-color: var(--heading);
+      }
+
+      .action-btn.primary:hover {
+        filter: brightness(0.96);
+      }
+
+      .a4-stage {
+        width: 210mm;
+        margin: 0 auto;
+      }
+
+      .cv-container {
+        width: 210mm;
+        min-height: 297mm;
+        background: var(--paper);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .header {
+        display: grid;
+        grid-template-columns: 1fr 41mm;
+        gap: 10mm;
+        align-items: start;
+        padding: 14mm 15mm 8mm;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(135deg, #ffffff 0%, #fafcff 100%);
+      }
+
+      .name {
+        margin: 0 0 6px;
+        font-size: 26pt;
+        line-height: 1.08;
+        font-weight: 800;
+        color: var(--heading);
+        letter-spacing: -0.5px;
+      }
+
+      .role {
+        margin: 0 0 10px;
+        font-size: 16pt;
+        font-weight: 700;
+        color: var(--heading);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px 14px;
+        max-width: 148mm;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        color: var(--text);
+        font-size: 9pt;
+        line-height: 1.4;
+      }
+
+      .contact-item a {
+        color: var(--accent);
+        text-decoration: none;
+        word-break: break-word;
+      }
+
+      .contact-item a:hover {
+        text-decoration: underline;
+      }
+
+      .contact-item span {
+        color: var(--text);
+      }
+
+      .icon-box {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        color: var(--heading);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .contact-link-muted {
+        color: var(--text) !important;
+        text-decoration: none;
+      }
+
+      .contact-link-muted:hover {
+        color: var(--text) !important;
+        text-decoration: none;
+      }
+
+      .avatar-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .avatar-frame {
+        width: 38mm;
+        height: 38mm;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        background: #e8edf3;
+        border: 2px solid #fff;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+      }
+
+      .avatar-frame.dragging {
+        cursor: grabbing;
+      }
+
+      .avatar-image {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform-origin: center center;
+        max-width: none;
+        max-height: none;
+        display: none;
+        will-change: transform;
+      }
+
+      .avatar-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--muted);
+        font-size: 7.4pt;
+        line-height: 1.35;
+        padding: 8px;
+      }
+
+      .avatar-tools {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 7px;
+        align-items: stretch;
+      }
+
+      .avatar-tools.show {
+        display: flex;
+      }
+
+      .mini-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--heading);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        font-family: inherit;
+      }
+
+      .mini-btn:hover {
+        background: #f8fafc;
+      }
+
+      #avatarInput {
+        display: none;
+      }
+
+      .zoom-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .zoom-wrap label {
+        text-align: center;
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .zoom-wrap input[type="range"] {
+        width: 100%;
+      }
+
+      .hint {
+        text-align: center;
+        font-size: 9px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .main {
+        padding: 8mm 15mm 12mm;
+      }
+
+      .section {
+        margin-bottom: 14px;
+      }
+
+      .section:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        display: inline-block;
+        margin-bottom: 9px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--heading);
+        color: var(--heading);
+        font-size: 12pt;
+        font-weight: 800;
+      }
+
+      .project {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+
+      .project:last-child {
+        margin-bottom: 0;
+      }
+
+      .project-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 2px;
+      }
+
+      .project-title {
+        font-size: 10.6pt;
+        font-weight: 800;
+        color: var(--heading);
+      }
+
+      .project-time {
+        font-size: 8.2pt;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .project-role {
+        font-size: 8.9pt;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+
+      .tech {
+        font-size: 8.7pt;
+        color: var(--text);
+        margin-bottom: 5px;
+        line-height: 1.5;
+      }
+
+      .tech strong {
+        color: var(--heading);
+      }
+
+      ul {
+        margin: 0 0 6px 15px;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 4px;
+        color: var(--text);
+        font-size: 8.5pt;
+        line-height: 1.45;
+      }
+
+      .project-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      .project-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 8.5pt;
+        font-weight: 700;
+      }
+
+      .project-link:hover {
+        text-decoration: underline;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 18px;
+      }
+
+      .skill-item,
+      .education-item,
+      .objective {
+        font-size: 8.7pt;
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      .skill-item strong,
+      .education-item strong {
+        color: var(--heading);
+      }
+
+      .preview-mode .page-actions,
+      .preview-mode .avatar-tools {
+        display: none !important;
+      }
+
+      .preview-mode {
+        background: #dde4ec;
+      }
+
+      .preview-mode .cv-container {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        html,
+        body {
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          background: #fff;
+          padding: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .page-actions,
+        .avatar-tools {
+          display: none !important;
+        }
+
+        .a4-stage,
+        .cv-container {
+          width: 210mm;
+          min-height: 297mm;
+          height: 297mm;
+          margin: 0;
+          box-shadow: none;
+          border-radius: 0;
+        }
+
+        .cv-container {
+          display: block;
+        }
+
+        .header {
+          grid-template-columns: 1fr 41mm !important;
+          align-items: start;
+          padding: 12.5mm 14mm 8.5mm;
+          gap: 9mm;
+        }
+
+        .main {
+          display: block;
+          padding: 8mm 14mm 6mm;
+        }
+
+        .name {
+          font-size: 27.5pt;
+          margin-bottom: 5px;
+          line-height: 1.08;
+        }
+
+        .role {
+          margin-bottom: 9px;
+          font-size: 16.8pt;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 7px 14px;
+        }
+
+        .contact-item {
+          font-size: 10.7pt;
+          line-height: 1.5;
+        }
+
+        .avatar-frame {
+          width: 41mm;
+          height: 41mm;
+          background: transparent;
+          border: 0;
+          box-shadow: none;
+        }
+
+        .icon-box {
+          width: 15px;
+          height: 15px;
+        }
+
+        .icon-box svg {
+          width: 15px;
+          height: 15px;
+        }
+
+        .avatar-side {
+          align-items: center !important;
+          background: transparent !important;
+        }
+
+        .avatar-image {
+          border-radius: 50%;
+        }
+
+        .section {
+          margin-bottom: 12px;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .section:last-child {
+          margin-bottom: 0;
+        }
+
+        .section-title {
+          margin-bottom: 10px;
+          padding-bottom: 4px;
+          font-size: 14.6pt;
+        }
+
+        .project {
+          margin-bottom: 12px;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .project-title {
+          font-size: 12.5pt;
+        }
+
+        .project-time {
+          font-size: 9.8pt;
+        }
+
+        .project-role {
+          margin-bottom: 4px;
+          font-size: 10.4pt;
+        }
+
+        .tech {
+          margin-bottom: 5px;
+          line-height: 1.5;
+          font-size: 10.1pt;
+        }
+
+        ul {
+          margin: 0 0 6px 15px;
+        }
+
+        li {
+          margin-bottom: 3px;
+          font-size: 9.9pt;
+          line-height: 1.52;
+        }
+
+        .project-links {
+          margin-top: 2px;
+          gap: 4px;
+        }
+
+        .project-link {
+          font-size: 9.8pt;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 7px 18px;
+        }
+
+        .skill-item,
+        .education-item,
+        .objective {
+          font-size: 10.2pt;
+          line-height: 1.6;
+        }
+      }
+
+      @media screen and (max-width: 900px) {
+        body {
+          padding: 12px;
+        }
+
+        .a4-stage,
+        .cv-container {
+          width: 100%;
+          min-height: auto;
+        }
+
+        .header {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid,
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-actions {
+          max-width: 100%;
+          justify-content: stretch;
+        }
+
+        .page-actions .action-btn {
+          flex: 1 1 auto;
+        }
+
+        .avatar-side {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-actions">
+      <button class="action-btn" id="toggleAvatarToolsBtn">Chỉnh ảnh</button>
+      <button class="action-btn" id="previewBtn">Xem trước</button>
+      <button class="action-btn" id="saveBtn">Lưu</button>
+      <button class="action-btn primary" id="exportPdfBtn">Xuất PDF</button>
+    </div>
+
+    <div class="a4-stage">
+      <div class="cv-container" id="cvRoot">
+        <div class="header">
+          <div>
+            <h1 class="name">Vũ Thị Ngọc Thảo</h1>
+            <p class="role">Frontend Developer Intern</p>
+
+            <div class="contact-grid">
+              <div class="contact-item">
+                <span class="icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.49c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.19 2.2z"
+                    />
+                  </svg>
+                </span>
+                <span>0909561743</span>
+              </div>
+
+              <div class="contact-item">
+                <span class="icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20 4H4a2 2 0 0 0-2 2v.01L12 13l10-6.99V6a2 2 0 0 0-2-2zm0 4.24-7.4 5.18a1 1 0 0 1-1.2 0L4 8.24V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.24z"
+                    />
+                  </svg>
+                </span>
+                <span>niorravucontact@gmail.com</span>
+              </div>
+
+              <div class="contact-item">
+                <span class="icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-1.97c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.69 1.26 3.35.96.1-.75.4-1.26.72-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.85 1.19 3.11 0 4.42-2.69 5.4-5.26 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+                    />
+                  </svg>
+                </span>
+                <a
+                  class="contact-link-muted"
+                  href="https://github.com/pinkyni-boo"
+                  target="_blank"
+                >
+                  github.com/ngocthaovu
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <span class="icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12zM8.5 9.75H5.38V19h3.12V9.75zM13.44 9.75h-3v9.25h3v-4.86c0-2.7 3.5-2.92 3.5 0V19H20v-5.95c0-4.62-5.28-4.45-6.56-2.18V9.75z"
+                    />
+                  </svg>
+                </span>
+                <a
+                  class="contact-link-muted"
+                  href="https://www.linkedin.com/in/ngocthaovu/"
+                  target="_blank"
+                >
+                  linkedin.com/in/ngocthaovu
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <span class="icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+                    />
+                  </svg>
+                </span>
+                <span>Thu Duc, Ho Chi Minh City</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="avatar-side">
+            <div id="avatarFrame" class="avatar-frame">
+              <img id="avatarImage" class="avatar-image" alt="Avatar preview" />
+              <div id="avatarPlaceholder" class="avatar-placeholder">
+                Chọn ảnh avatar<br />rồi kéo để canh khung
+              </div>
+            </div>
+
+            <div class="avatar-tools" id="avatarTools">
+              <label class="mini-btn" for="avatarInput">Chọn ảnh avatar</label>
+              <input id="avatarInput" type="file" accept="image/*" />
+
+              <div class="zoom-wrap">
+                <label for="zoomRange">Phóng to / thu nhỏ</label>
+                <input
+                  id="zoomRange"
+                  type="range"
+                  min="0.6"
+                  max="2.5"
+                  step="0.01"
+                  value="1"
+                />
+              </div>
+
+              <div class="hint">Kéo ảnh trong khung để chỉnh vị trí.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main">
+          <div class="section">
+            <div class="section-title">Projects</div>
+
+            <div class="project">
+              <div class="project-top">
+                <div class="project-title">
+                  Healthcare Clinic Management System
+                </div>
+                <div class="project-time">03/2026 – Present</div>
+              </div>
+              <div class="project-role">
+                Business Analyst / Fullstack Developer
+              </div>
+              <div class="tech">
+                <strong>Tech Stack:</strong> ReactJS, Spring Boot, TypeScript,
+                PostgreSQL, Docker, TailwindCSS
+              </div>
+              <div class="tech"><strong>Team size:</strong> 5</div>
+              <ul>
+                <li>
+                  Analyzed user requirements and designed system workflow.
+                </li>
+                <li>
+                  Developed admin and reporting modules for clinic operations.
+                </li>
+                <li>
+                  Improved data entry efficiency, reducing operation time by
+                  20%.
+                </li>
+                <li>
+                  Built scalable architecture to support larger data traffic.
+                </li>
+              </ul>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/thnkthuhigh/healthcare-clinic-system"
+                  target="_blank"
+                >
+                  https://github.com/thnkthuhigh/healthcare-clinic-system
+                </a>
+              </div>
+            </div>
+            
+            <div class="project">
+              <div class="project-top">
+                <div class="project-title">Spa Management System</div>
+                <div class="project-time">01/2026 – 03/2026</div>
+              </div>
+              <div class="project-role">Fullstack Developer</div>
+              <div class="tech">
+                <strong>Tech Stack:</strong> ReactJS, NodeJS, MongoDB, Ant
+                Design
+              </div>
+              <ul>
+                <li>
+                  Built RESTful APIs with JWT authentication and role-based
+                  access control for 3 user roles.
+                </li>
+                <li>
+                  Developed booking management feature with staff and room
+                  assignment across multiple branches.
+                </li>
+                <li>
+                  Implemented invoice and payment module supporting discount
+                  codes and multiple payment methods.
+                </li>
+                <li>
+                  Designed admin dashboard with revenue and booking statistics
+                  using Recharts and Ant Design.
+                </li>
+              </ul>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/pinkyni-boo/spa"
+                  target="_blank"
+                  >https://github.com/pinkyni-boo/spa</a
+                >
+
+                <a
+                  class="project-link"
+                  href="https://spa-gules.vercel.app/"
+                  target="_blank"
+                  >https://spa-gules.vercel.app/</a
+                >
+              </div>
+            </div>
+
+            
+          </div>
+
+          <div class="section">
+            <div class="section-title">Skills</div>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <strong>Frontend:</strong> ReactJS, JavaScript, HTML, CSS
+              </div>
+              <div class="skill-item">
+                <strong>Backend:</strong> NodeJS, ExpressJS
+              </div>
+              <div class="skill-item">
+                <strong>Database:</strong> MongoDB, MySQL
+              </div>
+              <div class="skill-item">
+                <strong>Tools:</strong> Git, GitHub, RESTful API, Vercel, Render
+              </div>
+              <div class="skill-item">
+                <strong>English:</strong> Intermediate (B1)
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Education</div>
+            <div class="education-item">
+              <strong>HUTECH University</strong> | 2022-2026<br />
+              Information Technology <br />
+              GPA: 3.07
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Career Objective</div>
+            <div class="objective">
+              Seeking a Frontend Developer Internship to apply ReactJS skills
+              and gain hands-on experience building real-world web applications.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "cv_avatar_state_v1";
+
+      const avatarInput = document.getElementById("avatarInput");
+      const avatarImage = document.getElementById("avatarImage");
+      const avatarFrame = document.getElementById("avatarFrame");
+      const avatarPlaceholder = document.getElementById("avatarPlaceholder");
+      const zoomRange = document.getElementById("zoomRange");
+      const avatarTools = document.getElementById("avatarTools");
+
+      const toggleAvatarToolsBtn = document.getElementById(
+        "toggleAvatarToolsBtn",
+      );
+      const previewBtn = document.getElementById("previewBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const exportPdfBtn = document.getElementById("exportPdfBtn");
+
+      let imgNaturalWidth = 0;
+      let imgNaturalHeight = 0;
+      let baseScale = 1;
+      let userScale = 1;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function clampOffsets() {
+        const frameRect = avatarFrame.getBoundingClientRect();
+        const frameW = frameRect.width;
+        const frameH = frameRect.height;
+
+        const displayedW = imgNaturalWidth * baseScale * userScale;
+        const displayedH = imgNaturalHeight * baseScale * userScale;
+
+        const maxX = Math.max(0, (displayedW - frameW) / 2);
+        const maxY = Math.max(0, (displayedH - frameH) / 2);
+
+        offsetX = Math.min(maxX, Math.max(-maxX, offsetX));
+        offsetY = Math.min(maxY, Math.max(-maxY, offsetY));
+      }
+
+      function updateImageTransform() {
+        avatarImage.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px)) scale(${baseScale * userScale})`;
+      }
+
+      function fitImageToFrame(resetPosition = true) {
+        const frameRect = avatarFrame.getBoundingClientRect();
+        const frameW = frameRect.width;
+        const frameH = frameRect.height;
+
+        const scaleX = frameW / imgNaturalWidth;
+        const scaleY = frameH / imgNaturalHeight;
+
+        baseScale = Math.max(scaleX, scaleY);
+
+        if (resetPosition) {
+          offsetX = 0;
+          offsetY = 0;
+        }
+
+        clampOffsets();
+        updateImageTransform();
+      }
+
+      function setImageFromDataUrl(dataUrl, savedState = null) {
+        avatarImage.onload = function () {
+          imgNaturalWidth = avatarImage.naturalWidth;
+          imgNaturalHeight = avatarImage.naturalHeight;
+          avatarImage.style.display = "block";
+          avatarPlaceholder.style.display = "none";
+
+          if (savedState) {
+            userScale = savedState.userScale ?? 1;
+            offsetX = savedState.offsetX ?? 0;
+            offsetY = savedState.offsetY ?? 0;
+            zoomRange.value = userScale;
+            fitImageToFrame(false);
+          } else {
+            userScale = 1;
+            zoomRange.value = 1;
+            fitImageToFrame(true);
+          }
+        };
+
+        avatarImage.src = dataUrl;
+      }
+
+      function saveState() {
+        const data = {
+          imageSrc: avatarImage.src || "",
+          userScale,
+          offsetX,
+          offsetY,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        alert("Đã lưu avatar và vị trí ảnh.");
+      }
+
+      function loadState() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+
+        try {
+          const saved = JSON.parse(raw);
+          if (saved.imageSrc) {
+            setImageFromDataUrl(saved.imageSrc, saved);
+          }
+        } catch (e) {
+          console.error("Không đọc được dữ liệu đã lưu.", e);
+        }
+      }
+
+      avatarInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          setImageFromDataUrl(evt.target.result, null);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      zoomRange.addEventListener("input", () => {
+        userScale = parseFloat(zoomRange.value);
+        clampOffsets();
+        updateImageTransform();
+      });
+
+      avatarFrame.addEventListener("pointerdown", (e) => {
+        if (!avatarImage.src) return;
+        isDragging = true;
+        avatarFrame.classList.add("dragging");
+        startX = e.clientX;
+        startY = e.clientY;
+        avatarFrame.setPointerCapture(e.pointerId);
+      });
+
+      avatarFrame.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        startX = e.clientX;
+        startY = e.clientY;
+
+        offsetX += dx;
+        offsetY += dy;
+
+        clampOffsets();
+        updateImageTransform();
+      });
+
+      function stopDragging() {
+        isDragging = false;
+        avatarFrame.classList.remove("dragging");
+      }
+
+      avatarFrame.addEventListener("pointerup", stopDragging);
+      avatarFrame.addEventListener("pointercancel", stopDragging);
+      avatarFrame.addEventListener("pointerleave", stopDragging);
+
+      window.addEventListener("resize", () => {
+        if (!avatarImage.src) return;
+        fitImageToFrame(false);
+      });
+
+      toggleAvatarToolsBtn.addEventListener("click", () => {
+        avatarTools.classList.toggle("show");
+      });
+
+      let previewMode = false;
+      previewBtn.addEventListener("click", () => {
+        previewMode = !previewMode;
+        if (previewMode) {
+          document.body.classList.add("preview-mode");
+          previewBtn.textContent = "Thoát xem trước";
+        } else {
+          document.body.classList.remove("preview-mode");
+          previewBtn.textContent = "Xem trước";
+        }
+      });
+
+      saveBtn.addEventListener("click", saveState);
+
+      exportPdfBtn.addEventListener("click", () => {
+        const wasPreview = previewMode;
+
+        if (!wasPreview) {
+          document.body.classList.add("preview-mode");
+        }
+
+        const element = document.getElementById("cvRoot");
+        const fileName = "VuThiNgocThao_Frontend_Developer_Intern_CV.pdf";
+
+        const opt = {
+          margin: [0, 0, 0, 0],
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            scrollY: 0,
+          },
+          jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait",
+          },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            if (!wasPreview) {
+              document.body.classList.remove("preview-mode");
+            }
+          })
+          .catch(() => {
+            if (!wasPreview) {
+              document.body.classList.remove("preview-mode");
+            }
+            alert("Xuất PDF thất bại. Hãy thử lại.");
+          });
+      });
+
+      loadState();
+    </script>
+  </body>
+</html>
